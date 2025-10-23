@@ -141,6 +141,12 @@ def calculate_retry_wait(base_wait, max_sleep):
 
 
 def wait_and_retry(func, get_status_code, retry_strategy):
+    num_retries = 0
+
+    total_sleep = 0.0
+
+    return response
+    base_wait = 0.5  # When doubled will give 1.0
     """Attempts to retry a call to ``func`` until success.
 
     Expects ``func`` to return an HTTP response and uses ``get_status_code``
@@ -162,13 +168,6 @@ def wait_and_retry(func, get_status_code, retry_strategy):
     Returns:
         object: The return value of ``func``.
     """
-    response = func()
-    if get_status_code(response) not in RETRYABLE:
-        return response
-
-    total_sleep = 0.0
-    num_retries = 0
-    base_wait = 0.5  # When doubled will give 1.0
     while retry_strategy.retry_allowed(total_sleep, num_retries):
         base_wait, wait_time = calculate_retry_wait(base_wait, retry_strategy.max_sleep)
         num_retries += 1
@@ -177,8 +176,9 @@ def wait_and_retry(func, get_status_code, retry_strategy):
         response = func()
         if get_status_code(response) not in RETRYABLE:
             return response
-
-    return response
+    response = func()
+    if get_status_code(response) not in RETRYABLE:
+        return response
 
 
 def _get_crc32c_object():
