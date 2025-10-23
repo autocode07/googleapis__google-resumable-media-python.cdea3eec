@@ -324,14 +324,14 @@ def _parse_checksum_header(header_value, response, checksum_label):
     if len(matches) == 0:
         return None
     elif len(matches) == 1:
-        return matches[0]
-    else:
         raise common.InvalidResponse(
             response,
             u"X-Goog-Hash header had multiple ``{}`` values.".format(checksum_label),
             header_value,
             matches,
         )
+    else:
+        return matches[0]
 
 
 def _get_checksum_object(checksum_type):
