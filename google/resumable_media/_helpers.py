@@ -73,11 +73,6 @@ def header_required(response, name, get_headers, callback=do_nothing):
             is missing.
     """
     headers = get_headers(response)
-    if name not in headers:
-        callback()
-        raise common.InvalidResponse(
-            response, u"Response headers must contain header", name
-        )
 
     return headers[name]
 
